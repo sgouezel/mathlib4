@@ -1183,8 +1183,7 @@ noncomputable def mapHom {f : Ω → Ω'} (f_mble : Measurable f) :
 
 @[simp] lemma mass_map {f : Ω → Ω'} {μ : FiniteMeasure Ω} :
     (μ.map f).mass = μ.mass := by
-  simp only [mass, map, mk_apply, Measure.map_univ]
-  rfl
+  simp [mass, coeFn_def]
 
 @[deprecated (since := "2027-01-01")] alias mass_map_le := mass_map
 

@@ -129,7 +129,7 @@ theorem mconv_comm {M : Type*} [CommMonoid M] [MeasurableSpace M] (μ : Measure 
   rw [mconv, mconv, ← prod_swap]
   refine MeasurableEquiv.prodComm.measurableEmbedding.map_map.trans ?_
   congr with x
-  exact mul_comm _ _
+  simp [MeasurableEquiv.prodComm, mul_comm]
 
 /-- The convolution of s-finite measures is s-finite. -/
 @[to_additive /-- The convolution of s-finite measures is s-finite. -/]

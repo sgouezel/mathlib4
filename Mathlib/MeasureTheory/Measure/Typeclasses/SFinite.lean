@@ -673,11 +673,7 @@ instance SMul.sigmaFinite {μ : Measure α} [SigmaFinite μ] (c : ℝ≥0) :
     SigmaFinite ((∞ : ℝ≥0∞) • μ) ↔ μ = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · rw [← measure_univ_eq_zero, ← iUnion_spanningSets ((∞ : ℝ≥0∞) • μ), measure_iUnion_null]
-    intro n
-    by_contra hn
-    have := measure_spanningSets_lt_top ((∞ : ℝ≥0∞) • μ) n
-    have : ((∞ : ℝ≥0∞) • μ) (spanningSets ((∞ : ℝ≥0∞) • μ) n) = ∞ := by simp [smul_apply, hn]
-    order
+    simpa [ENNReal.mul_lt_top_iff] using measure_spanningSets_lt_top (∞ • μ)
   · simp only [h, smul_zero]
     infer_instance
 
