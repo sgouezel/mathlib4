@@ -606,9 +606,7 @@ instance (μ : Measure α) (f : α → β) [SFinite μ] : SFinite (μ.map f) := 
     have := nonempty_of_not_aemeasurable H
     have : IsFiniteMeasure (dirac Classical.ofNonempty : Measure β) := isFiniteMeasure_dirac
     rcases eq_or_ne (μ univ) ∞ with h | h
-    · have : μ univ • (dirac Classical.ofNonempty : Measure β) =
-          Measure.sum (fun (n : ℕ) ↦ dirac Classical.ofNonempty) := by ext s hs; simp [hs, h]
-      rw [this]
+    · rw [h, ← sum_eq_top_smul_of_infinite ℕ]
       infer_instance
     · have := (dirac Classical.ofNonempty : Measure β).smul_finite h
       infer_instance
